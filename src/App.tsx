@@ -1,4 +1,4 @@
-import { PathFindingContextProvider } from "./context/PathFindingProvider";
+import { PathFindingContextProvider } from "./context/PathFindingContextProvider";
 
 function App() {
   return (
