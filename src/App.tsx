@@ -1,8 +1,12 @@
+import { PathFindingContextProvider } from "./context/PathFindingProvider";
+
 function App() {
   return (
-    <>
-      <h1 className="text-3xl font-bold underline"> Hello world! </h1>
-    </>
+    <PathFindingContextProvider>
+      <h1 className="text-3xl font-bold underline">
+        Hello world! How you doing?
+      </h1>
+    </PathFindingContextProvider>
   );
 }
 
