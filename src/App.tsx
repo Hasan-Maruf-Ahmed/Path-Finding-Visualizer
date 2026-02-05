@@ -1,3 +1,4 @@
+import { Grid } from "./components/Grid";
 import { PathFindingContextProvider } from "./context/PathFindingContextProvider";
 import { SpeedContextProvider } from "./context/SpeedContextProvider";
 import { TileContextProvider } from "./context/TileContextProvider";
@@ -7,9 +8,9 @@ function App() {
     <PathFindingContextProvider>
       <TileContextProvider>
         <SpeedContextProvider>
-          <h1 className="text-3xl font-bold underline">
-            Hello world! How you doing?
-          </h1>
+          <div className="h-screen w-screen flex flex-col">
+            <Grid />
+          </div>
         </SpeedContextProvider>
       </TileContextProvider>
     </PathFindingContextProvider>
