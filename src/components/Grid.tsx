@@ -1,6 +1,7 @@
 import { usePathFinding } from "../hooks/usePathFinding";
 import { cn } from "../utils/cn";
 import { MAX_COLS, MAX_ROWS } from "../utils/constants";
+import { Tile } from "./Tile";
 
 export function Grid() {
     const { grid } = usePathFinding();
@@ -13,9 +14,12 @@ export function Grid() {
         )}>
             {grid.map((row, rowIndex) => (
                 <div key={rowIndex} className="flex">
-                    {row.map((tile, tileIndex) => (
-                        <div key={tileIndex} className="bg-white h-2 w-2 border border-sky-200"></div>
-                    ))}
+                    {row.map((tile, tileIndex) => {
+                        const { row, col, isStart, isEnd, isWall, isPath, isTraversed } = tile;
+                        return (<div>
+                            <Tile key={tileIndex} row={row} col={col} isStart={isStart} isEnd={isEnd} isWall={isWall} isPath={isPath} isTraversed={isTraversed}/>
+                        </div>)
+                    })}
 
                 </div>
             ))}
