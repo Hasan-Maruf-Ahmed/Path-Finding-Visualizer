@@ -1,6 +1,11 @@
 import { cn } from "../utils/cn";
 import { Base_Tile_Style, Path_Tile_Style, Traversed_Tile_Style, Wall_Tile_Style, End_Tile_Style, Start_Tile_Style, MAX_ROWS } from "../utils/constants";
 
+
+interface MouseFunction {
+    (row: number, col: number): void;
+}
+
 export function Tile({
   row,
   col,
@@ -9,6 +14,9 @@ export function Tile({
   isWall,
   isPath,
   isTraversed,
+  handleMouseDown,
+  handleMouseUp,
+  handleMouseEnter,
 }: {
   row: number;
   col: number;
@@ -17,6 +25,9 @@ export function Tile({
   isWall: boolean;
   isPath: boolean;
   isTraversed: boolean;
+  handleMouseDown: MouseFunction;
+  handleMouseUp: MouseFunction;
+  handleMouseEnter: MouseFunction;
 }) {
     let tileTypeTile;
 
@@ -37,6 +48,6 @@ export function Tile({
     const borderStyle = row === MAX_ROWS-1 ? "border-b" : col === 0 ? "border-l" : "";
     const edgeStyle = row === MAX_ROWS-1 && col === 0 ? "border-l" : "";
   return (
-    <div className={cn(tileTypeTile, borderStyle, edgeStyle)}></div>
+    <div className={cn(tileTypeTile, borderStyle, edgeStyle)} onMouseDown={() => handleMouseDown(row, col)} onMouseUp={() => handleMouseUp(row, col)} onMouseEnter={() => handleMouseEnter(row, col)}></div>
   );
 }
