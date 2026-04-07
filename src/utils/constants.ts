@@ -1,3 +1,5 @@
+import type { MazeSelectType } from "./types";
+
 export const MAX_ROWS = 39;
 export const MAX_COLS = 49;
 
@@ -31,3 +33,9 @@ export const End_Tile_Style = Base_Tile_Style + " bg-red-400";
 export const Wall_Tile_Style = Base_Tile_Style + " bg-gray-400";
 export const Path_Tile_Style = Base_Tile_Style + " bg-yellow-400";
 export const Traversed_Tile_Style = Base_Tile_Style + " bg-cyan-400";
+
+export const MAZES: MazeSelectType[] = [
+    { name: "None", value: "NONE" },
+    { name: "Binary Tree", value: "Binary Tree" },
+    { name: "Recursive Division", value: "Recursive Division" },
+]

@@ -1,6 +1,10 @@
 export type AlgorithmType = "Dijkstra" | "A*" | "BFS" | "DFS";
 
 export type MazeType = "NONE" | "Binary Tree" | "Recursive Division";
+export interface MazeSelectType {
+    name: string;
+    value: MazeType;
+}
 
 export type TileType = {
     row: number;
